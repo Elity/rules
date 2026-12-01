@@ -86,11 +86,15 @@ dns:
     - https://doh.pub/dns-query
   nameserver:
     - 222.246.129.80
-    - 59.51.78.210
+    - 223.5.5.5
+    - 119.29.29.29
+  fallback:
+    - https://1.1.1.1/dns-query
   # Dler 节点域名只有机场私有 DNS 能解析，独占给它，避免公共 DNS 并发抢答
   # 只放私有域名：公网可解析的节点域名放进来反而会解析为空
   nameserver-policy:
     "+.cloud-nodes.com": 124.221.68.73:1053
+    "rule-set:elity_reject": rcode://name_error
   proxy-server-nameserver-policy:
     "+.cloud-nodes.com": 124.221.68.73:1053
  
@@ -101,7 +105,7 @@ proxy-groups:
   - {name: 🚀 默认代理, type: select, proxies: [♻️ 香港自动, 🔯 香港故转, 🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
   - {name: 💻 DevBox, type: select, proxies: [♻️ 日本自动, ♻️ 香港自动, DIRECT]}
   - {name: 📹 YouTube, type: select, proxies: [♻️ 香港自动, 🔯 香港故转, 🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 美国自动, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
-  - {name: 🍀 Google, type: fallback, interval: 60, lazy: false, proxies: [♻️ 香港自动, 🔯 日本故转, ♻️ 日本自动, 🔯 台湾故转, ♻️ 台湾自动, 🔯 狮城故转, ♻️ 狮城自动, 🔯 韩国故转, ♻️ 韩国自动, 🔯 美国故转, ♻️ 美国自动, ♻️ 自动选择]}
+  - {name: 🍀 Google, type: fallback, interval: 60, lazy: true, proxies: [♻️ 香港自动, 🔯 日本故转, ♻️ 日本自动, 🔯 台湾故转, ♻️ 台湾自动, 🔯 狮城故转, ♻️ 狮城自动, 🔯 韩国故转, ♻️ 韩国自动, 🔯 美国故转, ♻️ 美国自动, ♻️ 自动选择]}
   - {name: 🤖 AI, type: select, proxies: [🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 香港自动, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
   - {name: 👨🏿‍💻 GitHub, type: select, proxies: [♻️ 香港自动, 🔯 香港故转, 🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
   - {name: 🐬 OneDrive, type: select, proxies: [🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 香港自动, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
@@ -123,7 +127,7 @@ proxy-groups:
   - {name: 🔯 狮城故转, type: fallback, include-all: true, interval: 180, timeout: 3000, filter: "(?=.*(新加坡|坡|狮城|SG|Singapore))^((?!(台|日|韩|深|美)).)*$"}
   - {name: 🔯 美国故转, type: fallback, include-all: true, interval: 180, timeout: 3000, filter: "(?=.*(美|US|(?i)States|America))^((?!(港|台|韩|新|日)).)*$"}
   - {name: 🔯 韩国故转, type: fallback, include-all: true, interval: 180, timeout: 3000, filter: "(?=.*(韩|KR|(?i)Korea|(?i)KOR))^((?!(港|台|日|新|美)).)*$"}
-  - {name: ♻️ 香港自动, type: url-test, include-all: true, tolerance: 50, interval: 60, lazy: false, timeout: 3000, filter: "(?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|深|美)).)*$"}
+  - {name: ♻️ 香港自动, type: url-test, include-all: true, tolerance: 50, interval: 60, lazy: true, timeout: 3000, filter: "(?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|深|美)).)*$"}
   - {name: ♻️ 日本自动, type: url-test, include-all: true, tolerance: 50, interval: 180, timeout: 3000, filter: "(?=.*(日|JP|(?i)Japan))^((?!(港|台|韩|新|美|尼日|Nigeria)).)*$"}
   - {name: ♻️ 台湾自动, type: url-test, include-all: true, tolerance: 50, interval: 180, timeout: 3000, filter: "(?=.*(台|TW|(?i)Taiwan))^((?!(港|日|韩|新|美)).)*$"}
   - {name: ♻️ 狮城自动, type: url-test, include-all: true, tolerance: 50, interval: 180, timeout: 3000, filter: "(?=.*(新加坡|坡|狮城|SG|Singapore))^((?!(港|台|韩|日|美)).)*$"}
@@ -163,10 +167,10 @@ rules:
   - RULE-SET,telegram_domain,📲 Telegram
   - RULE-SET,netflix_domain,🎥 NETFLIX
   - RULE-SET,paypal_domain,💶 PayPal
-  - RULE-SET,apple_ip,DIRECT
-  - RULE-SET,google_ip,🍀 Google
-  - RULE-SET,netflix_ip,🎥 NETFLIX
-  - RULE-SET,telegram_ip,📲 Telegram
+  - RULE-SET,apple_ip,DIRECT,no-resolve
+  - RULE-SET,google_ip,🍀 Google,no-resolve
+  - RULE-SET,netflix_ip,🎥 NETFLIX,no-resolve
+  - RULE-SET,telegram_ip,📲 Telegram,no-resolve
   - RULE-SET,geolocation-!cn,🚀 默认代理
   - RULE-SET,cn_domain,DIRECT
   - RULE-SET,cn_ip,DIRECT
