@@ -79,11 +79,18 @@ dns:
     - "+.wvd.microsoft.com"
     # GSA 按真实 IP 匹配公司 Private Access 策略，Fake-IP 会导致流量被旁路
     - "substrate-llmapi-msit.trafficmanager.net"
+    # Apple CDN 返回国内就近 IP 走内核直通，避免大流量进 Clash 用户态
+    - "+.cdn-apple.com"
+    - "+.itunes.apple.com"
+    - "+.mzstatic.com"
   default-nameserver:
     - https://223.5.5.5/dns-query
   proxy-server-nameserver:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
+  direct-nameserver:
+    - 222.246.129.80
+    - 223.5.5.5
   nameserver:
     - 222.246.129.80
     - 223.5.5.5
@@ -95,6 +102,9 @@ dns:
   nameserver-policy:
     "+.cloud-nodes.com": 124.221.68.73:1053
     "rule-set:elity_reject": rcode://name_error
+    "+.cdn-apple.com": [222.246.129.80, 223.5.5.5]
+    "+.itunes.apple.com": [222.246.129.80, 223.5.5.5]
+    "+.mzstatic.com": [222.246.129.80, 223.5.5.5]
   proxy-server-nameserver-policy:
     "+.cloud-nodes.com": 124.221.68.73:1053
  
@@ -104,8 +114,8 @@ dns:
 proxy-groups:
   - {name: 🚀 默认代理, type: select, proxies: [♻️ 香港自动, 🔯 香港故转, 🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
   - {name: 💻 DevBox, type: select, proxies: [♻️ 日本自动, ♻️ 香港自动, DIRECT]}
-  - {name: 📹 YouTube, type: select, proxies: [♻️ 香港自动, 🔯 香港故转, 🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 美国自动, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
-  - {name: 🍀 Google, type: fallback, interval: 60, lazy: true, proxies: [♻️ 香港自动, 🔯 日本故转, ♻️ 日本自动, 🔯 台湾故转, ♻️ 台湾自动, 🔯 狮城故转, ♻️ 狮城自动, 🔯 韩国故转, ♻️ 韩国自动, 🔯 美国故转, ♻️ 美国自动, ♻️ 自动选择]}
+  - {name: 📹 YouTube, type: select, proxies: [🔯 日本故转, ♻️ 日本自动, 🔯 台湾故转, ♻️ 台湾自动, 🔯 狮城故转, ♻️ 狮城自动, 🔯 美国故转, ♻️ 美国自动, 🔯 韩国故转, ♻️ 韩国自动, ♻️ 香港自动, 🔯 香港故转, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
+  - {name: 🍀 Google, type: fallback, url: https://www.gstatic.com/generate_204, interval: 60, lazy: true, proxies: [♻️ 台湾自动, 🔯 台湾故转, ♻️ 日本自动, 🔯 日本故转, ♻️ 狮城自动, 🔯 狮城故转, ♻️ 韩国自动, 🔯 韩国故转, ♻️ 美国自动, 🔯 美国故转, ♻️ 香港自动, ♻️ 自动选择]}
   - {name: 🤖 AI, type: select, proxies: [🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 香港自动, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
   - {name: 👨🏿‍💻 GitHub, type: select, proxies: [♻️ 香港自动, 🔯 香港故转, 🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
   - {name: 🐬 OneDrive, type: select, proxies: [🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 香港自动, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
