@@ -13,6 +13,7 @@ proxy-providers:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 300
+      expected-status: 204
 
 # 全局配置 
 mixed-port: 7890
@@ -22,7 +23,6 @@ ipv6: false
 unified-delay: true
 tcp-concurrent: true
 log-level: warning
-global-client-fingerprint: chrome
 keep-alive-idle: 600
 keep-alive-interval: 15
 profile:
@@ -72,13 +72,15 @@ dns:
   ipv6: false
   respect-rules: true
   enhanced-mode: fake-ip
-  fake-ip-range: 28.0.0.1/8
+  fake-ip-range: 198.18.0.1/16
   fake-ip-filter-mode: blacklist
   fake-ip-filter:
     - "rule-set:fakeipfilter_domain"
     - "+.wvd.microsoft.com"
     # GSA 按真实 IP 匹配公司 Private Access 策略，Fake-IP 会导致流量被旁路
     - "substrate-llmapi-msit.trafficmanager.net"
+    # Android/TV 联网检测保留真实 IP，其余 gstatic 走代理
+    - "connectivitycheck.gstatic.com"
     # Apple CDN 返回国内就近 IP 走内核直通，避免大流量进 Clash 用户态
     - "+.cdn-apple.com"
     - "+.itunes.apple.com"
@@ -97,11 +99,13 @@ dns:
     - 119.29.29.29
   fallback:
     - https://1.1.1.1/dns-query
+  fallback-lazy-query: true
   # Dler 节点域名只有机场私有 DNS 能解析，独占给它，避免公共 DNS 并发抢答
   # 只放私有域名：公网可解析的节点域名放进来反而会解析为空
   nameserver-policy:
     "+.cloud-nodes.com": 124.221.68.73:1053
     "rule-set:elity_reject": rcode://name_error
+    "rule-set:cn_domain": [222.246.129.80, 223.5.5.5]
     "+.cdn-apple.com": [222.246.129.80, 223.5.5.5]
     "+.itunes.apple.com": [222.246.129.80, 223.5.5.5]
     "+.mzstatic.com": [222.246.129.80, 223.5.5.5]
@@ -115,7 +119,7 @@ proxy-groups:
   - {name: 🚀 默认代理, type: select, proxies: [♻️ 香港自动, 🔯 香港故转, 🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
   - {name: 💻 DevBox, type: select, proxies: [♻️ 日本自动, ♻️ 香港自动, DIRECT]}
   - {name: 📹 YouTube, type: select, proxies: [🔯 日本故转, ♻️ 日本自动, 🔯 台湾故转, ♻️ 台湾自动, 🔯 狮城故转, ♻️ 狮城自动, 🔯 美国故转, ♻️ 美国自动, 🔯 韩国故转, ♻️ 韩国自动, ♻️ 香港自动, 🔯 香港故转, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
-  - {name: 🍀 Google, type: fallback, url: https://www.gstatic.com/generate_204, interval: 60, lazy: true, proxies: [♻️ 台湾自动, 🔯 台湾故转, ♻️ 日本自动, 🔯 日本故转, ♻️ 狮城自动, 🔯 狮城故转, ♻️ 韩国自动, 🔯 韩国故转, ♻️ 美国自动, 🔯 美国故转, ♻️ 香港自动, ♻️ 自动选择]}
+  - {name: 🍀 Google, type: fallback, url: https://www.gstatic.com/generate_204, interval: 60, expected-status: 204, lazy: true, proxies: [♻️ 台湾自动, 🔯 台湾故转, ♻️ 日本自动, 🔯 日本故转, ♻️ 狮城自动, 🔯 狮城故转, ♻️ 韩国自动, 🔯 韩国故转, ♻️ 美国自动, 🔯 美国故转, ♻️ 香港自动, ♻️ 自动选择]}
   - {name: 🤖 AI, type: select, proxies: [🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 香港自动, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
   - {name: 👨🏿‍💻 GitHub, type: select, proxies: [♻️ 香港自动, 🔯 香港故转, 🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
   - {name: 🐬 OneDrive, type: select, proxies: [🔯 日本故转, 🔯 台湾故转, 🔯 狮城故转, 🔯 美国故转, 🔯 韩国故转, ♻️ 香港自动, ♻️ 日本自动, ♻️ 台湾自动, ♻️ 狮城自动, ♻️ 美国自动, ♻️ 韩国自动, ♻️ 自动选择, 🌐 全部节点, DIRECT]}
@@ -144,7 +148,7 @@ proxy-groups:
   - {name: ♻️ 美国自动, type: url-test, include-all: true, tolerance: 50, interval: 180, timeout: 3000, filter: "(?=.*(美|US|(?i)States|America))^((?!(港|台|日|韩|新)).)*$"}
   - {name: ♻️ 韩国自动, type: url-test, include-all: true, tolerance: 50, interval: 180, timeout: 3000, filter: "(?=.*(韩|KR|(?i)Korea|(?i)KOR))^((?!(港|台|日|新|美)).)*$"}
   - {name: ♻️ 自动选择, type: url-test, include-all: true, tolerance: 50, interval: 60, timeout: 3000, filter: "(?=.*(港|HK|(?i)hong|台|TW|(?i)taiwan|日本|JP|(?i)japan|新加坡|坡|狮城|SG|(?i)singapore|韩|KR|(?i)korea))^((?!(直连|官网|到期|剩余|尼日|(?i)nigeria)).)*$"}
-  - {name: 🌐 全部节点, type: select, include-all: true}
+  - {name: 🌐 全部节点, type: select, include-all: true, exclude-type: direct}
 
 # 规则匹配
 rules:
@@ -210,7 +214,6 @@ rule-providers:
   onedrive_domain: { <<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/onedrive.mrs"}
   microsoft_domain: { <<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs"}
   apple_domain: { <<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs"}
-  speedtest_domain: { <<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/ookla-speedtest.mrs"}
   tiktok_domain: { <<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs"}
   geolocation-!cn: { <<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
   cn_domain: { <<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"}
