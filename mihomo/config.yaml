@@ -152,6 +152,8 @@ proxy-groups:
 
 # 规则匹配
 rules:
+  # Microsoft Global Secure Access 网关走香港节点
+  - AND,((DOMAIN-SUFFIX,client.globalsecureaccess.microsoft.com),(NETWORK,TCP),(DST-PORT,443)),🇭🇰 香港节点
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
   # 拦截 PCDN / 遥测等
