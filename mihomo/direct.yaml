@@ -40,3 +40,14 @@ payload:
   - DOMAIN-SUFFIX,tailscaleusercontent.com
   - DOMAIN-SUFFIX,ts.net
   - DOMAIN-SUFFIX,hdwing.org
+  # ===== 第三方在线影视采集源与播放切片 CDN =====
+  - DOMAIN-SUFFIX,yzzy-play22.online
+  - DOMAIN-SUFFIX,yzzy-api.com
+  - DOMAIN-SUFFIX,yzzyimg.online
+  - DOMAIN-SUFFIX,playback-speed.com
+  - DOMAIN-SUFFIX,high24-playback.com
+  - DOMAIN-SUFFIX,ffzy-online6.com
+  - DOMAIN-SUFFIX,ffzy-plays.com
+  - DOMAIN-SUFFIX,ffzyapi.com
+  - DOMAIN-SUFFIX,feifei-kan.com
+  - DOMAIN-SUFFIX,feifeiacc.vip
